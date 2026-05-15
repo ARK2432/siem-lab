@@ -1,0 +1,30 @@
+2024-05-15 08:00:01,Security,4624,SUCCESS,User 'jsmith' successfully logged on. Logon Type: 2 (Interactive). Source IP: 192.168.1.10
+2024-05-15 08:05:12,Security,4624,SUCCESS,User 'agarcia' successfully logged on. Logon Type: 3 (Network). Source IP: 192.168.1.11
+2024-05-15 08:10:00,Security,4625,FAILURE,User 'admin' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:01,Security,4625,FAILURE,User 'admin' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:02,Security,4625,FAILURE,User 'admin' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:03,Security,4625,FAILURE,User 'admin' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:04,Security,4625,FAILURE,User 'admin' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:05,Security,4625,FAILURE,User 'administrator' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:06,Security,4625,FAILURE,User 'administrator' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:07,Security,4625,FAILURE,User 'administrator' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:08,Security,4625,FAILURE,User 'root' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:09,Security,4625,FAILURE,User 'root' failed logon attempt. Logon Type: 3 (Network). Source IP: 10.0.0.55. Reason: Unknown username or bad password
+2024-05-15 08:10:10,Security,4624,SUCCESS,User 'jsmith' successfully logged on. Logon Type: 3 (Network). Source IP: 10.0.0.55
+2024-05-15 08:15:00,Security,4672,INFO,Special privileges assigned to new logon. User: 'jsmith'. Privileges: SeDebugPrivilege SeImpersonatePrivilege
+2024-05-15 08:15:05,Security,4732,INFO,User 'jsmith' added to local group 'Administrators' by 'jsmith'
+2024-05-15 08:20:00,Security,4688,INFO,New process created. Process: 'cmd.exe'. Parent: 'explorer.exe'. User: 'jsmith'
+2024-05-15 08:20:05,Security,4688,INFO,New process created. Process: 'whoami.exe'. Parent: 'cmd.exe'. User: 'jsmith'
+2024-05-15 08:20:10,Security,4688,INFO,New process created. Process: 'net.exe'. Parent: 'cmd.exe'. User: 'jsmith'. Command: 'net user /domain'
+2024-05-15 08:20:15,Security,4688,INFO,New process created. Process: 'net.exe'. Parent: 'cmd.exe'. User: 'jsmith'. Command: 'net localgroup administrators'
+2024-05-15 08:25:00,Security,4648,WARNING,Logon attempt using explicit credentials. User: 'jsmith' using credentials for 'domainadmin'. Target: DC01
+2024-05-15 08:30:00,Security,4624,SUCCESS,User 'bwilson' successfully logged on. Logon Type: 2 (Interactive). Source IP: 192.168.1.14
+2024-05-15 08:35:00,Security,4634,SUCCESS,User 'agarcia' logged off. Logon Type: 3
+2024-05-15 08:40:00,Security,4625,FAILURE,User 'bwilson' failed logon attempt. Logon Type: 2. Source IP: 192.168.1.20. Reason: Account locked out
+2024-05-15 08:40:01,Security,4625,FAILURE,User 'bwilson' failed logon attempt. Logon Type: 2. Source IP: 192.168.1.20. Reason: Account locked out
+2024-05-15 08:40:02,Security,4625,FAILURE,User 'bwilson' failed logon attempt. Logon Type: 2. Source IP: 192.168.1.20. Reason: Account locked out
+2024-05-15 09:00:00,Security,4698,WARNING,Scheduled task created. Task: 'WindowsUpdate_Backdoor'. User: 'jsmith'
+2024-05-15 09:05:00,Security,4702,WARNING,Scheduled task updated. Task: 'WindowsUpdate_Backdoor'. User: 'jsmith'
+2024-05-15 09:10:00,System,7045,WARNING,New service installed. Service: 'RemoteAccessTool'. Path: 'C:\Windows\Temp\rat.exe'. Start Type: Auto
+2024-05-15 09:15:00,Security,4663,INFO,File access attempt. File: 'C:\Users\jsmith\Documents\passwords.xlsx'. Access: ReadData. User: 'jsmith'
+2024-05-15 09:20:00,Security,5145,WARNING,Network share accessed. Share: '\\DC01\SYSVOL'. User: 'jsmith'. Source IP: 10.0.0.55

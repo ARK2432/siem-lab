@@ -1,0 +1,26 @@
+severity,category,description,source_ip,log,mitre
+CRITICAL,SQL Injection Attempt,SQLi pattern in request: /index.php?id=1' OR '1'='1,172.16.0.99,apache,T1190 — Exploit Public-Facing Application
+CRITICAL,SQL Injection Attempt,"SQLi pattern in request: /index.php?id=1 UNION SELECT 1,2,3--",172.16.0.99,apache,T1190 — Exploit Public-Facing Application
+CRITICAL,SQL Injection Attempt,SQLi pattern in request: /index.php?id=1 AND SLEEP(5)--,172.16.0.99,apache,T1190 — Exploit Public-Facing Application
+CRITICAL,SQL Injection Attempt,SQLi pattern in request: /index.php?id=1; DROP TABLE users--,172.16.0.99,apache,T1190 — Exploit Public-Facing Application
+HIGH,Directory Traversal / Recon,Traversal pattern detected: /../../../etc/passwd,10.0.0.77,apache,T1083 — File and Directory Discovery
+HIGH,Directory Traversal / Recon,Traversal pattern detected: /admin/config.php,10.0.0.77,apache,T1083 — File and Directory Discovery
+HIGH,Directory Traversal / Recon,Traversal pattern detected: /wp-admin/install.php,10.0.0.77,apache,T1083 — File and Directory Discovery
+HIGH,Directory Traversal / Recon,Traversal pattern detected: /.env,10.0.0.77,apache,T1083 — File and Directory Discovery
+HIGH,Directory Traversal / Recon,Traversal pattern detected: /server-status,10.0.0.77,apache,T1083 — File and Directory Discovery
+HIGH,Brute Force — HTTP Login,10 failed login attempts on /login endpoint,10.0.0.55,apache,T1110 — Brute Force
+CRITICAL,Privilege Escalation,Special privileges assigned to new logon. User: 'jsmith'. Privileges: SeDebugPrivilege SeImpersonatePrivilege,unknown,windows,T1078 — Valid Accounts / T1548 — Abuse Elevation
+CRITICAL,Privilege Escalation,User 'jsmith' added to local group 'Administrators' by 'jsmith',unknown,windows,T1078 — Valid Accounts / T1548 — Abuse Elevation
+HIGH,Suspicious Process Execution,New process created. Process: 'whoami.exe'. Parent: 'cmd.exe'. User: 'jsmith',unknown,windows,T1059 — Command and Scripting Interpreter
+HIGH,Suspicious Process Execution,New process created. Process: 'net.exe'. Parent: 'cmd.exe'. User: 'jsmith'. Command: 'net user /domain',unknown,windows,T1059 — Command and Scripting Interpreter
+HIGH,Suspicious Process Execution,New process created. Process: 'net.exe'. Parent: 'cmd.exe'. User: 'jsmith'. Command: 'net localgroup administrators',unknown,windows,T1059 — Command and Scripting Interpreter
+HIGH,Lateral Movement — Explicit Credentials,Logon attempt using explicit credentials. User: 'jsmith' using credentials for 'domainadmin'. Target: DC01,unknown,windows,T1550.002 — Pass the Hash / T1021 — Remote Services
+CRITICAL,Persistence Mechanism,Scheduled task created. Task: 'WindowsUpdate_Backdoor'. User: 'jsmith',unknown,windows,T1053 — Scheduled Task / T1543 — New Service
+CRITICAL,Persistence Mechanism,Scheduled task updated. Task: 'WindowsUpdate_Backdoor'. User: 'jsmith',unknown,windows,T1053 — Scheduled Task / T1543 — New Service
+CRITICAL,Persistence Mechanism,New service installed. Service: 'RemoteAccessTool'. Path: 'C:\Windows\Temp\rat.exe'. Start Type: Auto,unknown,windows,T1053 — Scheduled Task / T1543 — New Service
+HIGH,Brute Force — Windows Logon,10 failed logon attempts (Event 4625),10.0.0.55.,windows,T1110 — Brute Force
+CRITICAL,Sensitive File Access via sudo,May 15 08:15:10 server sudo[1240]: jsmith : TTY=pts/0 ; PWD=/home/jsmith ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow,unknown,ssh,T1003.008 — OS Credential Dumping: /etc/passwd and /etc/shadow
+HIGH,SSH Max Auth Attempts Exceeded,May 15 09:00:00 server sshd[1246]: error: maximum authentication attempts exceeded for root from 10.0.0.200 port 56001 s,10.0.0.200,ssh,T1110 — Brute Force
+HIGH,Brute Force — SSH,"10 failed attempts, usernames tried: ['ubuntu', 'jsmith', 'root', 'admin']",10.0.0.55,ssh,T1110.001 — Password Guessing
+HIGH,Brute Force — SSH,"5 failed attempts, usernames tried: ['mysql', 'ftp', 'oracle', 'git', 'postgres']",172.16.0.99,ssh,T1110.001 — Password Guessing
+CRITICAL,SSH Brute Force — Successful Login,"Login succeeded for 'jsmith' after 10 failures. Tried: ['ubuntu', 'jsmith', 'root', 'admin']",10.0.0.55,ssh,T1110 — Brute Force (successful)

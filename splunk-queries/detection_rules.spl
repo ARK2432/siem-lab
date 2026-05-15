@@ -1,0 +1,105 @@
+# ============================================================
+# Splunk SPL Detection Queries — SIEM Lab
+# Import sample logs via: Settings → Add Data → Upload
+# ============================================================
+
+
+# ── 1. BRUTE FORCE — HTTP Login ──────────────────────────────
+# Detects 5+ failed logins to /login from the same IP
+
+index=main sourcetype=access_combined
+| search uri="/login" status=401
+| stats count by clientip
+| where count >= 5
+| sort -count
+| rename clientip as "Attacker IP", count as "Failed Attempts"
+| eval Severity="HIGH", MITRE="T1110 - Brute Force"
+
+
+# ── 2. BRUTE FORCE — SSH ──────────────────────────────────────
+# Detects 5+ SSH failures from same source IP
+
+index=main sourcetype=linux_secure
+| search "Failed password"
+| rex field=_raw "from (?P<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+| where count >= 5
+| sort -count
+| eval Severity="HIGH", MITRE="T1110.001 - Password Guessing"
+
+
+# ── 3. SUCCESSFUL LOGIN AFTER BRUTE FORCE ────────────────────
+# Flags IPs that failed 5+ times then succeeded — likely compromised
+
+index=main sourcetype=linux_secure
+| rex field=_raw "(?P<status>Failed password|Accepted password) for (?P<user>\S+) from (?P<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count(eval(status="Failed password")) as failures,
+        count(eval(status="Accepted password")) as successes by src_ip
+| where failures >= 5 AND successes >= 1
+| eval Severity="CRITICAL", MITRE="T1110 - Brute Force (successful)"
+
+
+# ── 4. SQL INJECTION DETECTION ───────────────────────────────
+# Detects common SQLi patterns in HTTP request URIs
+
+index=main sourcetype=access_combined
+| search uri IN ("*UNION SELECT*","*OR '1'='1*","*AND SLEEP*","*DROP TABLE*","*BENCHMARK(*")
+| table _time, clientip, uri, status
+| eval Severity="CRITICAL", MITRE="T1190 - Exploit Public-Facing Application"
+
+
+# ── 5. DIRECTORY TRAVERSAL / SCANNER ─────────────────────────
+# Detects path traversal attempts and web scanner activity
+
+index=main sourcetype=access_combined
+| search uri IN ("*../*","*.env*","*/etc/passwd*","*wp-admin*","*server-status*")
+| stats count by clientip, uri
+| sort -count
+| eval Severity="HIGH", MITRE="T1083 - File and Directory Discovery"
+
+
+# ── 6. WINDOWS — PRIVILEGE ESCALATION ────────────────────────
+# Flags Event IDs 4672 (special privileges) and 4732 (added to admin group)
+
+index=main sourcetype=WinEventLog:Security
+| search EventCode IN (4672, 4732, 4728, 4756)
+| table _time, EventCode, user, ComputerName, Message
+| eval Severity="CRITICAL", MITRE="T1078 - Valid Accounts"
+
+
+# ── 7. WINDOWS — PERSISTENCE (Scheduled Tasks / Services) ────
+# Detects new scheduled tasks and services — common persistence methods
+
+index=main sourcetype=WinEventLog:Security
+| search EventCode IN (4698, 4702, 7045)
+| table _time, EventCode, user, TaskName, ServiceName, Message
+| eval Severity="CRITICAL", MITRE="T1053 - Scheduled Task / T1543 - New Service"
+
+
+# ── 8. SUSPICIOUS PROCESS CREATION ───────────────────────────
+# Detects recon commands run via Event ID 4688
+
+index=main sourcetype=WinEventLog:Security EventCode=4688
+| search CommandLine IN ("*whoami*","*net user*","*net localgroup*","*cat /etc/shadow*")
+| table _time, user, ParentProcessName, NewProcessName, CommandLine
+| eval Severity="HIGH", MITRE="T1059 - Command and Scripting Interpreter"
+
+
+# ── 9. LATERAL MOVEMENT — EXPLICIT CREDENTIALS ───────────────
+# Detects Event ID 4648 (logon with alternate credentials)
+
+index=main sourcetype=WinEventLog:Security EventCode=4648
+| table _time, user, TargetUserName, TargetServerName, IpAddress
+| eval Severity="HIGH", MITRE="T1550.002 - Pass the Hash"
+
+
+# ── 10. TOP ATTACKERS DASHBOARD ──────────────────────────────
+# Overview of most active source IPs across all log types
+
+index=main
+| rex field=_raw "from (?P<src_ip>\d+\.\d+\.\d+\.\d+)"
+| search src_ip!="-"
+| stats count by src_ip
+| sort -count
+| head 10
+| rename src_ip as "Source IP", count as "Event Count"

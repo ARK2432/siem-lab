@@ -1,0 +1,209 @@
+{
+  "generated": "2026-05-15 15:41:05",
+  "total_alerts": 25,
+  "critical": 11,
+  "high": 14,
+  "medium": 0,
+  "alerts": [
+    {
+      "severity": "CRITICAL",
+      "category": "SQL Injection Attempt",
+      "description": "SQLi pattern in request: /index.php?id=1' OR '1'='1",
+      "source_ip": "172.16.0.99",
+      "log": "apache",
+      "mitre": "T1190 \u2014 Exploit Public-Facing Application"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "SQL Injection Attempt",
+      "description": "SQLi pattern in request: /index.php?id=1 UNION SELECT 1,2,3--",
+      "source_ip": "172.16.0.99",
+      "log": "apache",
+      "mitre": "T1190 \u2014 Exploit Public-Facing Application"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "SQL Injection Attempt",
+      "description": "SQLi pattern in request: /index.php?id=1 AND SLEEP(5)--",
+      "source_ip": "172.16.0.99",
+      "log": "apache",
+      "mitre": "T1190 \u2014 Exploit Public-Facing Application"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "SQL Injection Attempt",
+      "description": "SQLi pattern in request: /index.php?id=1; DROP TABLE users--",
+      "source_ip": "172.16.0.99",
+      "log": "apache",
+      "mitre": "T1190 \u2014 Exploit Public-Facing Application"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Directory Traversal / Recon",
+      "description": "Traversal pattern detected: /../../../etc/passwd",
+      "source_ip": "10.0.0.77",
+      "log": "apache",
+      "mitre": "T1083 \u2014 File and Directory Discovery"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Directory Traversal / Recon",
+      "description": "Traversal pattern detected: /admin/config.php",
+      "source_ip": "10.0.0.77",
+      "log": "apache",
+      "mitre": "T1083 \u2014 File and Directory Discovery"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Directory Traversal / Recon",
+      "description": "Traversal pattern detected: /wp-admin/install.php",
+      "source_ip": "10.0.0.77",
+      "log": "apache",
+      "mitre": "T1083 \u2014 File and Directory Discovery"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Directory Traversal / Recon",
+      "description": "Traversal pattern detected: /.env",
+      "source_ip": "10.0.0.77",
+      "log": "apache",
+      "mitre": "T1083 \u2014 File and Directory Discovery"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Directory Traversal / Recon",
+      "description": "Traversal pattern detected: /server-status",
+      "source_ip": "10.0.0.77",
+      "log": "apache",
+      "mitre": "T1083 \u2014 File and Directory Discovery"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute Force \u2014 HTTP Login",
+      "description": "10 failed login attempts on /login endpoint",
+      "source_ip": "10.0.0.55",
+      "log": "apache",
+      "mitre": "T1110 \u2014 Brute Force"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Privilege Escalation",
+      "description": "Special privileges assigned to new logon. User: 'jsmith'. Privileges: SeDebugPrivilege SeImpersonatePrivilege",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1078 \u2014 Valid Accounts / T1548 \u2014 Abuse Elevation"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Privilege Escalation",
+      "description": "User 'jsmith' added to local group 'Administrators' by 'jsmith'",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1078 \u2014 Valid Accounts / T1548 \u2014 Abuse Elevation"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Suspicious Process Execution",
+      "description": "New process created. Process: 'whoami.exe'. Parent: 'cmd.exe'. User: 'jsmith'",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1059 \u2014 Command and Scripting Interpreter"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Suspicious Process Execution",
+      "description": "New process created. Process: 'net.exe'. Parent: 'cmd.exe'. User: 'jsmith'. Command: 'net user /domain'",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1059 \u2014 Command and Scripting Interpreter"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Suspicious Process Execution",
+      "description": "New process created. Process: 'net.exe'. Parent: 'cmd.exe'. User: 'jsmith'. Command: 'net localgroup administrators'",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1059 \u2014 Command and Scripting Interpreter"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Lateral Movement \u2014 Explicit Credentials",
+      "description": "Logon attempt using explicit credentials. User: 'jsmith' using credentials for 'domainadmin'. Target: DC01",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1550.002 \u2014 Pass the Hash / T1021 \u2014 Remote Services"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Persistence Mechanism",
+      "description": "Scheduled task created. Task: 'WindowsUpdate_Backdoor'. User: 'jsmith'",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1053 \u2014 Scheduled Task / T1543 \u2014 New Service"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Persistence Mechanism",
+      "description": "Scheduled task updated. Task: 'WindowsUpdate_Backdoor'. User: 'jsmith'",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1053 \u2014 Scheduled Task / T1543 \u2014 New Service"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Persistence Mechanism",
+      "description": "New service installed. Service: 'RemoteAccessTool'. Path: 'C:\\Windows\\Temp\\rat.exe'. Start Type: Auto",
+      "source_ip": "unknown",
+      "log": "windows",
+      "mitre": "T1053 \u2014 Scheduled Task / T1543 \u2014 New Service"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute Force \u2014 Windows Logon",
+      "description": "10 failed logon attempts (Event 4625)",
+      "source_ip": "10.0.0.55.",
+      "log": "windows",
+      "mitre": "T1110 \u2014 Brute Force"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "Sensitive File Access via sudo",
+      "description": "May 15 08:15:10 server sudo[1240]: jsmith : TTY=pts/0 ; PWD=/home/jsmith ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow",
+      "source_ip": "unknown",
+      "log": "ssh",
+      "mitre": "T1003.008 \u2014 OS Credential Dumping: /etc/passwd and /etc/shadow"
+    },
+    {
+      "severity": "HIGH",
+      "category": "SSH Max Auth Attempts Exceeded",
+      "description": "May 15 09:00:00 server sshd[1246]: error: maximum authentication attempts exceeded for root from 10.0.0.200 port 56001 s",
+      "source_ip": "10.0.0.200",
+      "log": "ssh",
+      "mitre": "T1110 \u2014 Brute Force"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute Force \u2014 SSH",
+      "description": "10 failed attempts, usernames tried: ['ubuntu', 'jsmith', 'root', 'admin']",
+      "source_ip": "10.0.0.55",
+      "log": "ssh",
+      "mitre": "T1110.001 \u2014 Password Guessing"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Brute Force \u2014 SSH",
+      "description": "5 failed attempts, usernames tried: ['mysql', 'ftp', 'oracle', 'git', 'postgres']",
+      "source_ip": "172.16.0.99",
+      "log": "ssh",
+      "mitre": "T1110.001 \u2014 Password Guessing"
+    },
+    {
+      "severity": "CRITICAL",
+      "category": "SSH Brute Force \u2014 Successful Login",
+      "description": "Login succeeded for 'jsmith' after 10 failures. Tried: ['ubuntu', 'jsmith', 'root', 'admin']",
+      "source_ip": "10.0.0.55",
+      "log": "ssh",
+      "mitre": "T1110 \u2014 Brute Force (successful)"
+    }
+  ]
+}
